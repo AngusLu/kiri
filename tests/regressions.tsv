@@ -3,6 +3,7 @@
 # Allowed check names: a check in tests/*.sh, tests/ui/<file>.js,
 # <crates|xtask>/.../<file>.rs::<test_fn>, or guest/kernel/patches/<file>.patch.
 # Every bug fix adds its check here; python3 tests/lib/check-regressions.py verifies every row.
+crates/kiri/src/update.rs::an_engine_the_window_started_counts_as_stopped_once_it_exits	#1201	stop_engine polled kill(pid, 0) only, so an engine the window had spawned and never reaped stayed a zombie after SIGTERM and Quit waited 35 s, then reported the engine did not stop
 connection-close-start	#588	a start sent with Connection: close was never closed, so Docker.DotNet hung until its timeout (#520)
 http10-start-closes	#588	an HTTP/1.0 request stayed open after its answer (#479)
 keep-alive-start-stays	#588	the connection-close fix must not close a kept-alive connection

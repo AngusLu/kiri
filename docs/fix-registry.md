@@ -13,6 +13,12 @@ A log of every merged bug fix in Kiri, newest first, together with any later bug
 
 ## Fixes
 
+### #1201 macOS: Quit and Restart engine no longer wait 35 s for an engine the window started (unreleased)
+- Fixes: #1201 (`update::stop_engine` decided the engine was still running with `kill(pid, 0)` alone; an engine the window started itself (`spawn_daemon`) is the window's child and is never waited for, so after it exited on SIGTERM it stayed a zombie that `kill(pid, 0)` still found: Quit waited SIGTERM's 30 s and SIGKILL's 5 s, then logged `engine did not stop on quit`, and `restart_engine` failed with `the engine (process N) did not stop`)
+- Caused: none known
+- Caused by: -
+- Check: `crates/kiri/src/update.rs::an_engine_the_window_started_counts_as_stopped_once_it_exits`
+
 ### #1194 Windows: elevate offline `ext4.vhdx` compaction via UAC and wait for `vmwp.exe` lock release (unreleased)
 - Fixes: #1194 (`storage::compact_vhdx` ran `Optimize-VHD` and `diskpart.exe` via un-elevated `CreateProcessW`, failing with Win32 `ERROR_ELEVATION_REQUIRED` (`os error 740`) when `kiri-win.exe` ran under a standard desktop user token or when a second "Run as administrator" launch delegated via `WM_SHOW` to the non-elevated tray instance, ran compaction before `vmwp.exe` or sibling WSL 2 distros released `ext4.vhdx`, and decoded `diskpart.exe` OEM output as WSL UTF-16LE)
 - Caused: none known

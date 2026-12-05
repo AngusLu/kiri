@@ -13,7 +13,7 @@ A log of every merged bug fix in Kiri, newest first, together with any later bug
 
 ## Fixes
 
-### #1 Engine: `docker info` reports the VM's memory while it sleeps, not 0 (unreleased)
+### #1215 Engine: `docker info` reports the VM's memory while it sleeps, not 0 (unreleased)
 - Fixes: no issue (`/info` read `MemTotal` only from an awake guest and reported 0 while the VM slept, before its first boot or after the idle sleep, so `docker info` said `Total Memory: 0B` and `minikube start --driver=docker` exited with `RSRC_DOCKER_MEMORY` ("only has 0MiB available"); it now reports the memory the VM boots with, or the host's on Linux)
 - Caused: none known
 - Caused by: -
